@@ -1,16 +1,21 @@
 class JobsController < ApplicationController
-    before_action :set_job, only: %i[ show edit update destroy ]
+  before_action :set_company, except: %i[ index show ]
+    before_action :set_job, only: %i[ edit update destroy ]
 
   def index
-    @jobs = Job.all
+    if current_user&.user_type == "employer"
+      @jobs = current_user.company.jobs
+    else
+      @jobs = Job.all
+    end
   end
 
   def new
-    @job = Job.new
+    @job = @company.jobs.new
   end
 
   def create
-    @job = Job.new(job_params)
+    @job = @company.jobs.new(job_params)
 
     respond_to do |format|
       if @job.save
@@ -24,6 +29,7 @@ class JobsController < ApplicationController
   end
 
   def show
+    @job = Job.find(params[:id])
   end
 
   def edit
@@ -52,8 +58,12 @@ class JobsController < ApplicationController
 
   private
 
+  def set_company
+    @company = current_user.company
+  end
+
   def set_job
-    @job = Job.find(params[:id])
+    @job = @company.jobs.find(params[:id])
   end
 
   def job_params

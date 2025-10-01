@@ -1,0 +1,61 @@
+<h2>Sign up</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+  <%= render "users/shared/error_messages", resource: resource %>
+
+  <div>
+    <%= f.label :first_name, style: "display: block" %>
+    <%= f.text_field :first_name %>
+  </div>
+
+  <div>
+    <%= f.label :last_name, style: "display: block" %>
+    <%= f.text_field :last_name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :email %><br />
+    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password %>
+    <% if @minimum_password_length %>
+    <em>(<%= @minimum_password_length %> characters minimum)</em>
+    <% end %><br />
+    <%= f.password_field :password, autocomplete: "new-password" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password_confirmation %><br />
+    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+  </div>
+
+  <div data-controller="hide-company" data-hide-company-show-if-value= "employer">
+    <div>
+      <%= f.label :user_type, style: "display: block" %>
+      <%= f.select :user_type, [['Job Seeker', :job_seeker], ['Employer', :employer]], {include_blank: true}, {data: {hide_company_target: 'userType', action: "change -> hide-company#toggle"}} %>
+    </div>
+
+    <div data-hide-company-target="company">
+      <h3>Company Information</h3>
+      <%= f.fields_for :company do |cf| %>
+        <div class="field">
+          <%= cf.label :name, "Company Name", style: "display: block" %>
+          <%= cf.text_field :name, required: true, data: { hide_company_target: 'companyName' } %>
+        </div>
+
+        <div class="field">
+          <%= cf.label :description, "Company Description", style: "display: block" %>
+          <%= cf.text_area :description, required: true, rows: 4, data: { hide_company_target: 'companyDescription' } %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Sign up" %>
+  </div>
+<% end %>
+
+<%= render "users/shared/links" %>

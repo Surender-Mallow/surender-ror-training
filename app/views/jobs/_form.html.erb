@@ -32,11 +32,6 @@
   </div>
 
   <div>
-    <%= form.label :company, style: "display: block" %>
-    <%= form.select :company_id, Company.pluck(:name, :id), {include_blank: true} %>
-  </div>
-
-  <div>
     <%= form.submit %>
   </div>
 <% end %>

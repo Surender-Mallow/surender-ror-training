@@ -26,16 +26,16 @@
     <%= form.email_field :email %>
   </div>
 
-<div data-controller="hide-company" data-hide-company-show-if-value= "employer">
-  <div>
-    <%= form.label :user_type, style: "display: block" %>
-    <%= form.select :user_type, [['Job Seeker', :job_seeker], ['Employer', :employer]], {include_blank: true}, {data: {hide_company_target: 'userType', action: "change -> hide-company#toggle"}} %>
-  </div>
+  <div data-controller="hide-company" data-hide-company-show-if-value= "employer">
+    <div>
+      <%= form.label :user_type, style: "display: block" %>
+      <%= form.select :user_type, [['Job Seeker', :job_seeker], ['Employer', :employer]], {include_blank: true}, {data: {hide_company_target: 'userType', action: "change -> hide-company#toggle"}} %>
+    </div>
 
-  <div data-hide-company-target="company">
-    <%= form.label :company, style: "display: block" %>
-    <%= form.select :company_id, Company.pluck(:name, :id), {include_blank: true} %>
-  </div>
+    <div data-hide-company-target="company">
+      <%= form.label :company, style: "display: block" %>
+      <%= form.select :company_id, Company.pluck(:name, :id), {include_blank: true} %>
+    </div>
   </div>
 
   <div>

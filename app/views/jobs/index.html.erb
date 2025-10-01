@@ -13,4 +13,6 @@
   <% end %>
 </div>
 
-<%= link_to "New job", new_job_path %>
+<% if current_user.present? && current_user.user_type == 'employer' %>
+  <%= link_to "New job", new_job_path %>
+<% end %>
