@@ -1,6 +1,6 @@
 class JobsController < ApplicationController
   before_action :set_company, except: %i[ index show ]
-    before_action :set_job, only: %i[ edit update destroy ]
+  before_action :set_job, only: %i[ edit update destroy ]
 
   def index
     if current_user&.user_type == "employer"
@@ -11,11 +11,13 @@ class JobsController < ApplicationController
   end
 
   def new
-    @job = @company.jobs.new
+    @job = @company.jobs.new || Job.new
+    authorize @job
   end
 
   def create
     @job = @company.jobs.new(job_params)
+    authorize @job
 
     respond_to do |format|
       if @job.save
@@ -64,6 +66,7 @@ class JobsController < ApplicationController
 
   def set_job
     @job = @company.jobs.find(params[:id])
+    authorize @job
   end
 
   def job_params

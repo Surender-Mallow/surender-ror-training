@@ -3,8 +3,11 @@
 <%= render @job %>
 
 <div>
-  <% if current_user.present? && current_user.user_type == 'employer' %>
-    <%= link_to "Edit this job", edit_job_path(@job) %> | <%= button_to "Destroy this job", @job, method: :delete %>
+  <% if policy(@job).update? %>
+    <%= button_to "Edit this job", edit_job_path(@job), method: :get %><br>
   <% end %>
+  <% if policy(@job).destroy? %>
+    <%= button_to "Destroy this job", @job, method: :delete %>
+  <% end %><br>
   <%= link_to "Back to jobs", jobs_path %>
 </div>

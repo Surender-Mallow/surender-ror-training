@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_01_042003) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_08_043603) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -31,7 +31,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_01_042003) do
     t.uuid "company_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "keywords", default: []
     t.index ["company_id"], name: "index_jobs_on_company_id"
+    t.index ["keywords"], name: "index_jobs_on_keywords", using: :gin
   end
 
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -46,8 +48,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_01_042003) do
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
     t.datetime "remember_created_at"
+    t.jsonb "skillset", default: []
     t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["skillset"], name: "index_users_on_skillset", using: :gin
   end
 end

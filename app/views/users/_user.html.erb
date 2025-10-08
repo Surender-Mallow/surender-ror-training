@@ -19,11 +19,11 @@
     <%= user.user_type %>
   </p>
 
-<% if user.user_type == 'employer' %>
-  <p>
-    <strong>Company:</strong>
-    <%= user&.company&.name %>
-  </p>
+  <% if user.employer? %>
+    <p>
+      <strong>Company:</strong>
+      <%= user&.company&.name %>
+    </p>
   <% end %>
 
 </div>

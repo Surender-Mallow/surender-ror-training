@@ -1,14 +1,22 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: {
-    registrations: 'users/registrations'
+    registrations: "users/registrations"
   }
   resources :companies
   resources :users
   resources :jobs
 
   devise_scope :user do
-    root to: "devise/sessions#new"
+    authenticated :user do
+      root "jobs#index", as: :authenticated_root
+    end
+
+    unauthenticated do
+      root "devise/sessions#new", as: :unauthenticated_root
+    end
   end
+
+  # root to: 'users/sign_in'
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
