@@ -1,0 +1,2 @@
+<%= turbo_stream.remove dom_id(@job) %>
+<%= turbo_stream.prepend "flash", partial: "shared/flash", locals: { type: "notice", message: "Job destroyed successfully." } %>

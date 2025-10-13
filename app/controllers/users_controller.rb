@@ -15,9 +15,11 @@ class UsersController < ApplicationController
     respond_to do |format|
       if @user.save
         format.html { redirect_to @user, notice: "User created successfully." }
+        format.turbo_stream
         format.json { render :show, location: @user, status: :created }
       else
         format.html { render :new, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("user_form", partial: "form", locals: { user: @user }) }
         format.json { render json: @user.errors, status: :unprocessable_entity }
       end
     end
@@ -33,9 +35,11 @@ class UsersController < ApplicationController
     respond_to do |format|
       if @user.update(user_params)
         format.html { redirect_to @user, notice: "User updated successfully." }
+        format.turbo_stream
         format.json { render :show, location: @user, status: :created }
       else
         format.html { render :edit, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("user_form", partial: "form", locals: { user: @user }) }
         format.json { render json: @user.errors, status: :unprocessable_entity }
       end
     end
@@ -46,6 +50,7 @@ class UsersController < ApplicationController
 
     respond_to do |format|
       format.html { redirect_to users_path, notice: "User  destroyed successfully.", status: :see_other }
+      format.turbo_stream
       format.json { head :no_content }
     end
   end

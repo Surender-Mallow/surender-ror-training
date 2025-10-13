@@ -1,0 +1,2 @@
+<%= turbo_stream.prepend "flash", partial: "shared/flash", locals: { type: "notice", message: "Application submitted successfully." } %>
+<%= turbo_stream.replace "apply_button", partial: "jobs/application_submitted" %>

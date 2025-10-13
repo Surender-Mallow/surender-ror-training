@@ -1,0 +1,2 @@
+<%= turbo_stream.replace dom_id(@user), partial: "user", locals: { user: @user } %>
+<%= turbo_stream.prepend "flash", partial: "shared/flash", locals: { type: "notice", message: "User updated successfully." } %>

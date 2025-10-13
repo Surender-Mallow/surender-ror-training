@@ -5,6 +5,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   belongs_to :company, optional: true
+  has_many :job_applications
 
   enum :user_type,  { job_seeker: 0, employer: 1 }
 

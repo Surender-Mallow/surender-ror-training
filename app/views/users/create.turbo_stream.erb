@@ -1,0 +1,3 @@
+<%= turbo_stream.prepend "users", partial: "user", locals: { user: @user } %>
+<%= turbo_stream.replace "user_form", partial: "form", locals: { user: User.new } %>
+<%= turbo_stream.prepend "flash", partial: "shared/flash", locals: { type: "notice", message: "User created successfully." } %>

@@ -1,0 +1,3 @@
+<%= turbo_stream.prepend "companies", partial: "company", locals: { company: @company } %>
+<%= turbo_stream.replace "company_form", partial: "form", locals: { company: Company.new } %>
+<%= turbo_stream.prepend "flash", partial: "shared/flash", locals: { type: "notice", message: "Company was successfully created." } %>

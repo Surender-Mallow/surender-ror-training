@@ -1,0 +1,2 @@
+<%= turbo_stream.remove dom_id(@company) %>
+<%= turbo_stream.prepend "flash", partial: "shared/flash", locals: { type: "notice", message: "Company was successfully destroyed." } %>

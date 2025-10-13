@@ -1,13 +1,1 @@
-<p style="color: green"><%= notice %></p>
-
-<%= render @job %>
-
-<div>
-  <% if policy(@job).update? %>
-    <%= button_to "Edit this job", edit_job_path(@job), method: :get %><br>
-  <% end %>
-  <% if policy(@job).destroy? %>
-    <%= button_to "Destroy this job", @job, method: :delete %>
-  <% end %><br>
-  <%= link_to "Back to jobs", jobs_path %>
-</div>
+<%= render partial: 'show' %>

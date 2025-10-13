@@ -1,0 +1,13 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @job %>
+
+<div>
+  <% if policy(@job).update? %>
+    <%= link_to "Edit this job", edit_job_path(@job, format: :turbo_stream), class: "button" %><br>
+  <% end %>
+  <% if policy(@job).destroy? %>
+    <%= button_to "Destroy this job", @job, method: :delete, format: :turbo_stream, class: "button" %>
+  <% end %><br>
+  <%= link_to "Back to jobs", jobs_path(format: :turbo_stream), class: "button" %>
+</div>
